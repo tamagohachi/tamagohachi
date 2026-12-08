@@ -1,4 +1,4 @@
-"""hakko.3d toB案内リール（A版：モニター募集）簡易レンダラ。
+"""hakko.3d toB案内リール（お問い合わせ版）簡易レンダラ。
 PIL + ffmpeg。1080x1920 / 30fps / 60秒。v3エンジンではない（作り直し前提の版）。
 使い方: python3 render_tob.py OUT_DIR
 """
@@ -89,13 +89,13 @@ def s_title(d, t):
     text(d, (W // 2, 440), "Anaerobic Natural", 60, (60, 66, 76), 1.0, "mm")
     y = jp_en(d, 620, "コーヒー豆の翻訳、\nさせてください", "Let us translate your coffee beans.",
               104, FG, fade(t, 0.0, 0.5), esize=46, gap=34, jsp=30)
-    jp_en(d, y + 90, "ロースターの方へ。\nhakko.3dからのお願いです", "To roasters: a request from hakko.3d",
-          46, AMBER, fade(t, 0.6), esize=30)
+    jp_en(d, y + 90, "コーヒー豆を届ける方へ。\nhakko.3dからのお願いです", "To everyone who brings coffee beans to people:\na request from hakko.3d",
+          46, AMBER, fade(t, 0.6), esize=28)
 
 
 def s_label(d, t):
     # 3-11s
-    header(d, "TO ROASTERS")
+    header(d, "FOR COFFEE SELLERS")
     footer(d)
     x0, y0, x1, y1 = 200, 200, 880, 600
     d.rounded_rectangle((x0, y0, x1, y1), 30, fill=(196, 170, 128))
@@ -283,18 +283,20 @@ def s_deliver(d, t):
 
 def s_cta(d, t):
     # 52-60s
-    header(d, "MONITOR")
-    y = jp_en(d, 200, "まず3店。", "Three roasters first.", 88, AMBER, fade(t, 0.0), esize=36, gap=14)
-    y = jp_en(d, y + 30, "モニターとして、無償で翻訳します", "We'll translate your beans for free, as a trial.",
-              46, FG, fade(t, 0.4), esize=28, gap=10)
-    jp_en(d, y + 16, "（豆のサンプルをお送りいただく形です）", "(You send us a sample of the beans.)", 30, SUB, fade(t, 0.8), esize=22, gap=6)
-    jp_en(d, 720, "珈琲豆が、正しく理解されて\n飲まれる手伝い。\n翻訳の手伝いを、\nさせてください。",
-          "Helping your coffee be understood\nand enjoyed. Let us help translate it.", 62, FG, fade(t, 2.0, 0.6), esize=32, gap=30, jsp=24)
+    header(d, "CONTACT")
+    y = jp_en(d, 170, "まずは、お問い合わせから。", "Start with an inquiry.", 62, AMBER, fade(t, 0.0), esize=34, gap=12)
+    y = jp_en(d, y + 24, "お話を伺って、こちらからプランをご提案します",
+              "We'll listen first, then propose a plan.", 40, FG, fade(t, 0.4), esize=26, gap=8)
+    jp_en(d, y + 24, "豆は可能であれば、サンプルをお送りいただけると、\n翻訳者であり一次消費者でもある私も、\nより力になれると考えています",
+          "If possible, a sample of the beans lets me help more,\nas both translator and first-hand consumer.",
+          32, SUB, fade(t, 0.9), esize=22, gap=10, jsp=12)
+    jp_en(d, 760, "珈琲豆が、正しく理解されて\n飲まれる手伝い。\n翻訳の手伝いを、\nさせてください。",
+          "Helping your coffee be understood\nand enjoyed. Let us help translate it.", 60, FG, fade(t, 2.0, 0.6), esize=30, gap=26, jsp=22)
     b = fade(t, 4.0)
     if b > 0:
-        d.rounded_rectangle((170, 1270, W - 170, 1400), 65, fill=mix(AMBER, b))
-        d.text((W // 2, 1335), "プロフィールのリンクから", font=font(46), fill=mix(BG, b, AMBER), anchor="mm")
-    jp_en(d, 1425, "「ロースターの方へ」", "Link in bio: “For roasters”", 36, SUB, b, esize=24, gap=6)
+        d.rounded_rectangle((170, 1280, W - 170, 1400), 60, fill=mix(AMBER, b))
+        d.text((W // 2, 1340), "プロフィールのリンクから", font=font(46), fill=mix(BG, b, AMBER), anchor="mm")
+    jp_en(d, 1422, "「翻訳のご相談」", "Link in bio: \u201cTranslation inquiry\u201d", 36, SUB, b, esize=24, gap=6)
 
 
 SCENES = [(0, 3, s_title), (3, 11, s_label), (11, 21, s_translate), (21, 32, s_results),
@@ -362,11 +364,11 @@ def main():
         p.stdin.write(frame(i).tobytes())
     p.stdin.close()
     p.wait()
-    final = out / "tob_roaster_monitor_A.mp4"
+    final = out / "tob_translation_inquiry.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
                     "-af", "loudnorm=I=-14:TP=-2.5:LRA=7", "-ar", "48000", "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)], check=True)
-    frame(int(1.8 * FPS)).save(out / "tob_roaster_monitor_A_cover.png")
+    frame(int(1.8 * FPS)).save(out / "tob_translation_inquiry_cover.png")
     for sec in (1.8, 8.5, 14, 29, 42, 49, 58):
         frame(int(sec * FPS)).save(out / f"_check_{int(sec*10):03d}.png")
     wav.unlink()
